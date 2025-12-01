@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Skins - Bingo Universe</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen text-white bg-gray-900 relative">
+  <video autoplay muted loop class="fixed inset-0 w-full h-full object-cover opacity-40 -z-10">
+    <source src="img/home.mp4" type="video/mp4">
+  </video>
+
+  <header class="text-center py-8">
+    <a href="home.html" class="absolute top-4 left-4 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded">← Volver</a>
+    <h1 class="text-4xl font-bold">Tienda de Skins</h1>
+    <p class="text-gray-300">Personaliza tu cartón con estilos galácticos</p>
+    <div class="mt-4 flex items-center justify-center gap-6">
+      <span id="userName" class="text-lg text-gray-200"></span>
+      <span class="bg-black/60 border border-yellow-400 px-4 py-2 rounded-lg text-yellow-300 font-bold">
+        Puntos: <span id="userPoints">0</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pb-16">
+    <div id="skinsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    <div id="emptyState" class="hidden text-center text-gray-300 mt-10">
+      Necesitas iniciar sesión para comprar skins.
+    </div>
+  </main>
+
+  <footer class="text-center text-gray-400 text-sm py-6 border-t border-gray-700 bg-black/40">
+    Bingo Universe © 2025
+  </footer>
+
+  <script src="js/gameData.js"></script>
+  <script>
+    const skinsGrid = document.getElementById('skinsGrid');
+    const userPointsEl = document.getElementById('userPoints');
+    const userNameEl = document.getElementById('userName');
+    const emptyState = document.getElementById('emptyState');
+
+    function renderStore() {
+      const info = window.GameData.getCurrentUserInfo();
+      if (!info) {
+        emptyState.classList.remove('hidden');
+        skinsGrid.innerHTML = '';
+        return;
+      }
+      emptyState.classList.add('hidden');
+      userPointsEl.textContent = info.user.puntos || 0;
+      userNameEl.textContent = `Jugador: ${info.user.nombre || info.user.username}`;
+
+      const config = window.GameData.getBingoConfig();
+      skinsGrid.innerHTML = '';
+
+      // Asegurar que el usuario tenga skins inicializadas
+      if (!info.user.skins || !Array.isArray(info.user.skins)) {
+        info.user.skins = ['fire'];
+        info.usuarios[info.index] = info.user;
+        window.GameData.saveUsers(info.usuarios);
+      }
+
+      window.GameData.SKINS.forEach(skin => {
+        const owned = info.user.skins.includes(skin.id);
+        const equipped = config.skin === skin.id;
+        const lockedByCampaign = skin.unlock && skin.price === 0;
+
+        const card = document.createElement('div');
+        card.className = 'bg-black/60 border border-gray-700 rounded-xl overflow-hidden flex flex-col shadow-lg';
+
+        card.innerHTML = `
+          <div class="relative h-48">
+            <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover opacity-90">
+              <source src="${skin.video}" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent"></div>
+            <div class="absolute bottom-2 left-3">
+              <p class="text-xl font-bold">${skin.name}</p>
+              <p class="text-sm text-gray-200">${skin.rarity}</p>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <p class="text-sm text-gray-300">${skin.description}</p>
+            <div class="mt-auto">
+              <p class="text-sm text-gray-400 mb-2">${skin.price > 0 ? skin.price + ' pts' : (lockedByCampaign ? 'Recompensa de campaña' : 'Sin costo')}</p>
+              <button class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold py-2 rounded" data-skin="${skin.id}">
+                Acción
+              </button>
+            </div>
+          </div>
+        `;
+
+        const button = card.querySelector('button');
+        if (lockedByCampaign && !owned) {
+          button.textContent = 'Completa la campaña';
+          button.disabled = true;
+        } else if (!owned) {
+          button.textContent = skin.price > 0 ? `Comprar por ${skin.price} pts` : 'Equipar';
+          button.addEventListener('click', () => handlePurchase(skin.id));
+        } else {
+          button.textContent = equipped ? 'Equipado' : 'Equipar';
+          if (equipped) {
+            button.disabled = true;
+          } else {
+            button.addEventListener('click', () => {
+              window.GameData.equipSkin(skin.id);
+              renderStore();
+            });
+          }
+        }
+
+        skinsGrid.appendChild(card);
+      });
+    }
+
+    function handlePurchase(skinId) {
+      const result = window.GameData.purchaseSkin(skinId);
+
+      switch(result.status) {
+        case 'no_user':
+          alert('Inicia sesión para comprar skins.');
+          break;
+        case 'not_found':
+          alert('Skin no encontrada.');
+          break;
+        case 'no_points':
+          alert('No tienes puntos suficientes.');
+          break;
+        case 'owned':
+          alert('Ya tienes esta skin.');
+          break;
+        case 'purchased':
+          window.GameData.equipSkin(skinId);
+          alert('¡Skin adquirida y equipada!');
+          break;
+      }
+      renderStore();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderStore);
+  </script>
+</body>
+</html>
+

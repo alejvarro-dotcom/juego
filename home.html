@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingo Universe</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #video-fondo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.5) saturate(0.8);
+        }
+        .video-planeta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            z-index: -1;
+            box-shadow: 0 0 80px rgba(0,0,0,0.8);
+        }
+        #video-planeta-izquierda {
+            left: 10%;
+        }
+        #video-planeta-derecha {
+            right: 10%;
+        }
+        #video-planeta-izquierda video,
+        #video-planeta-derecha video {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+        /* Mejorar contraste y profundidad */
+        .card-item {
+            background: linear-gradient(135deg, rgba(30,30,30,0.7), rgba(20,20,20,0.8));
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            background: linear-gradient(135deg, rgba(40,40,40,0.8), rgba(30,30,30,0.9));
+        }
+        .btn-custom {
+            background: linear-gradient(135deg, rgba(80,80,80,0.6), rgba(60,60,60,0.7));
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(120,120,120,0.3);
+        }
+        .btn-custom:hover {
+            background: linear-gradient(135deg, rgba(100,100,100,0.7), rgba(80,80,80,0.8));
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            transform: translateY(-2px);
+        }
+        header {
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        section h2 {
+            text-shadow: 0 1px 5px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center h-screen text-white">
+    <video autoplay muted loop id="video-fondo">
+        <source src="img/home.mp4" type="video/mp4">
+        Tu navegador no soporta la etiqueta de video.
+    </video>
+    <div id="video-planeta-izquierda" class="video-planeta">
+        <video autoplay muted loop>
+            <source src="img/ice.mp4" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>
+    </div>
+    <div id="video-planeta-derecha" class="video-planeta">
+        <video autoplay muted loop>
+            <source src="img/fire.mp4" type="video/mp4">
+            Tu navegador no soporta la etiqueta de video.
+        </video>
+    </div>
+    <!-- Contenedor principal con scroll si es necesario -->
+    <div class="w-full h-full flex flex-col overflow-y-auto relative z-10">
+        
+        <!-- Header -->
+        <header class="text-center pt-8 pb-4">
+            <h1 class="text-5xl font-bold text-gray-100">Bingo Universe</h1>
+            <p class="mt-2 text-lg text-gray-400">Bienvenido al juego de bingo online</p>
+        </header>
+
+        <!-- Botones principales -->
+        <nav class="flex flex-col gap-4 justify-center items-center py-8">
+            <a href="room.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Crear Sala</a>
+            <a href="jugar.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Jugar Ahora</a>
+            <a href="tienda.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Tienda de Skins</a>
+            <a href="campania.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Modo Campaña</a>
+            <a href="cooperativo.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Cooperativo</a>
+            <a href="ranking.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Ranking</a>
+            <a href="login.html" class="btn-custom bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg w-48 text-center">Mi Perfil</a>
+        </nav>
+
+        <!-- Características -->
+        <section class="px-6 py-6 max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-300 mb-4 text-center">Características</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="card-item p-4 rounded-lg border border-gray-600">
+                    <p class="text-sm text-gray-300"><strong>Múltiples Modos:</strong> Clásico, Línea, Cartón Lleno</p>
+                </div>
+                <div class="card-item p-4 rounded-lg border border-gray-600">
+                    <p class="text-sm text-gray-300"><strong>Multijugador:</strong> Juega con hasta 20 jugadores</p>
+                </div>
+                <div class="card-item p-4 rounded-lg border border-gray-600">
+                    <p class="text-sm text-gray-300"><strong>Puntuaciones:</strong> Sube de nivel y compite</p>
+                </div>
+                <div class="card-item p-4 rounded-lg border border-gray-600">
+                    <p class="text-sm text-gray-300"><strong>Interfaz Simple:</strong> Fácil de usar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cómo jugar -->
+        <section class="px-6 py-6 max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-300 mb-4 text-center">Cómo Jugar</h2>
+            <ol class="card-item p-4 rounded-lg border border-gray-600 text-gray-300 space-y-2">
+                <li><strong>1.</strong> Crea una sala o únete a una existente</li>
+                <li><strong>2.</strong> Marca los números que salgan en tu cartón</li>
+                <li><strong>3.</strong> Completa línea o cartón según el modo</li>
+                <li><strong>4.</strong> Gana premios y sube de rango</li>
+            </ol>
+        </section>
+
+        <!-- Estadísticas rápidas -->
+        <section class="px-6 py-6 max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-300 mb-4 text-center">Tu Actividad</h2>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="card-item p-3 rounded-lg border border-gray-600 text-center">
+                    <p class="text-2xl font-bold text-gray-100" id="statsVictorias">0</p>
+                    <p class="text-xs text-gray-400">Victorias</p>
+                </div>
+                <div class="card-item p-3 rounded-lg border border-gray-600 text-center">
+                    <p class="text-2xl font-bold text-gray-100" id="statsPartidas">0</p>
+                    <p class="text-xs text-gray-400">Partidas</p>
+                </div>
+                <div class="card-item p-3 rounded-lg border border-gray-600 text-center">
+                    <p class="text-2xl font-bold text-gray-100" id="statsNivel">Lv. 1</p>
+                    <p class="text-xs text-gray-400">Nivel</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-auto text-center py-4 border-t border-gray-600 text-gray-500 text-sm">
+            <p>Bingo Universe © 2025 | <a href="contacto.html" class="text-gray-400 hover:text-gray-300">Contacto</a></p>
+        </footer>
+
+    </div>
+
+    <script src="js/gameData.js"></script>
+    <script>
+        // Cargar estadísticas del usuario actual
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.GameData) {
+                const info = window.GameData.getCurrentUserInfo();
+                if (info && info.user) {
+                    const statsVictorias = document.getElementById('statsVictorias');
+                    const statsPartidas = document.getElementById('statsPartidas');
+                    const statsNivel = document.getElementById('statsNivel');
+                    
+                    if (statsVictorias) statsVictorias.textContent = info.user.victorias || 0;
+                    if (statsPartidas) statsPartidas.textContent = info.user.partidas || 0;
+                    if (statsNivel) statsNivel.textContent = `Lv. ${info.user.nivel || 1}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

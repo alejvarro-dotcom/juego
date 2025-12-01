@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alojamiento - Sala de Espera</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <video autoplay muted loop id="video-fondo">
+    <source src="img/alojamiento.mp4" type="video/mp4" />
+  </video>
+
+  <header class="topbar">
+    <a href="home.html" class="btn-back">← Atrás</a>
+    <h1 class="title">SALA DE ESPERA</h1>
+    <div class="online">En línea</div>
+    <div id="coopModeInfo" class="online" style="margin-left:12px;background:rgba(0,0,0,0.6);color:#fcd34d;">Modo: Libre</div>
+  </header>
+
+  <main class="alojamiento-root" id="alojamiento-root">
+    <section class="left-col">
+      <div class="players-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="players-count">Jugadores</div>
+          <div id="contadorJugadores" style="font-weight:700;color:#dfeaa6">0/20</div>
+        </div>
+        <button id="btn-invitar" class="btn-invitar">Invitar Jugadores</button>
+      </div>
+
+      <div id="jugadoresGrid" class="jugadores-grid">
+        <!-- tarjetas de jugadores generadas por JS -->
+      </div>
+
+      <div class="controls">
+        <button id="btnIniciarPartida" class="btn-large">▶ Iniciar juego</button>
+        <!-- Solo añadimos el enlace a Configuración -->
+        <button id="btnConfig" class="btn-medium bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded transition">Configuración</button>
+        <button id="btnPerfil" class="btn-medium">Perfil</button>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <!-- Chat -->
+      <div class="chat-header">Chat</div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="msg sistema">Sistema: ¡Bienvenido a Bingo chat!</div>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="Escribe un mensaje..." />
+        <button id="btnSendChat">✉️</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/gameData.js"></script>
+  <script src="js/funciones.js"></script>
+  <script>
+    // Solo añadimos el redireccionamiento al botón de Configuración
+    document.getElementById('btnConfig').addEventListener('click', () => {
+      window.location.href = 'configuracion.html';
+    });
+  </script>
+</body>
+</html>

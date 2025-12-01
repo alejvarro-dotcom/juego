@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de Sesión - Mi Juego</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Video de fondo */
+    #video-fondo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    /* Efecto de brillo en la tarjeta y todos los elementos */
+    .brillante {
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 15px #0cd416, 0 0 30px #3bf679;
+    }
+
+    .brillante:hover {
+      box-shadow: 0 0 25px #3b82f6, 0 0 40px #3b82f6;
+    }
+
+    /* Estilos adicionales para el botón */
+    .btn-brillante {
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6;
+    }
+
+    .btn-brillante:hover {
+      box-shadow: 0 0 20px #00ec20, 0 0 30px #51f63b;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 flex flex-col min-h-screen">
+
+  <!-- Video de fondo -->
+  <video autoplay muted loop id="video-fondo">
+    <source src="img/login.mp4" type="video/mp4">
+    Tu navegador no soporta la etiqueta de video.
+  </video>
+
+  <!-- Música de fondo -->
+  <!--
+  <audio id="musicaFondo" loop preload="auto">
+    <source src="audio/musica_fondo.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+  -->
+
+  <!-- Contenido principal -->
+  <main class="flex-grow flex items-center justify-center">
+    <div class="brillante bg-transparent shadow-lg border border-green-700 rounded-lg p-8 w-full max-w-md backdrop-blur-sm">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-white brillante">Únete a la Aventura</h1>
+        <p class="text-gray-400 brillante">Accede a tu cuenta</p>
+      </div>
+
+      <!-- Formulario -->
+      <form id="loginForm" action="#" method="POST">
+        <div class="mb-4">
+          <label for="username" class="block text-sm font-medium text-gray-300 mb-1 brillante">Nombre de Usuario</label>
+          <input type="text" id="username" name="username" placeholder="Elige tu alias" required
+                 class="w-full px-3 py-2 bg-black border border-gray-600 rounded-md text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 brillante">
+        </div>
+
+        <div class="mb-4">
+          <label for="email" class="block text-sm font-medium text-gray-300 mb-1 brillante">Correo Electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tu.email@ejemplo.com" required
+                 class="w-full px-3 py-2 bg-black border border-gray-600 rounded-md text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 brillante">
+        </div>
+
+        <div class="mb-6">
+          <label for="password" class="block text-sm font-medium text-gray-300 mb-1 brillante">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required
+                 class="w-full px-3 py-2 bg-black border border-gray-600 rounded-md text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 brillante">
+        </div>
+
+        <div id="errorMsg" class="hidden mb-4 p-3 bg-red-900/50 border border-red-500 rounded text-red-200 text-sm"></div>
+
+        <button type="submit"
+                class="btn-brillante w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition duration-300 brillante">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <div class="mt-4 text-center">
+        <p class="text-sm text-black-400 brillante">¿No tienes una cuenta?
+          <a href="registro.html" class="text-blue-100 hover:text-blue-800 font-medium brillante">Regístrate</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer fijo al final -->
+  <footer class="bg-black w-full py-4 mt-auto backdrop-blur-sm bg-opacity-80 brillante">
+    <div class="text-center">
+      <p class="text-white text-lg">Créditos: Alejandro Vargas Romano y Jesica Sanchez</p>
+    </div>
+  </footer>
+
+  <script src="js/gameData.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    const musicaFondo = document.getElementById('musicaFondo');
+    window.onload = () => {
+      if(musicaFondo) {
+        musicaFondo.play().catch(error => {
+          console.log('Error al intentar reproducir la música:', error);
+        });
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración Bingo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-4 relative">
+
+  <a href="home.html" class="absolute top-4 left-4 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded">← Volver</a>
+  <h1 class="text-4xl font-bold mb-6">Configuración del Bingo</h1>
+
+  <div class="bg-black/70 p-6 rounded-xl shadow-lg w-full max-w-md flex flex-col gap-4">
+
+    <!-- Modo de Bingo -->
+    <div class="flex flex-col">
+      <label for="modoBingo" class="mb-1">Modo de Bingo:</label>
+      <select id="modoBingo" class="rounded px-2 py-1 text-black">
+        <option value="linea">Línea</option>
+        <option value="full">Cartón Completo</option>
+        <option value="esquinas">Cuatro Esquinas</option>
+      </select>
+    </div>
+
+    <!-- Skin del Cartón -->
+    <div class="flex flex-col">
+      <label for="skinCarton" class="mb-1">Skin del Cartón:</label>
+      <select id="skinCarton" class="rounded px-2 py-1 text-black"></select>
+      <small id="skinInfo" class="text-gray-400 mt-2"></small>
+    </div>
+
+    <!-- Botón iniciar juego -->
+    <button id="btnIniciar" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded text-white mt-4">Iniciar Juego</button>
+
+  </div>
+
+  <script src="js/gameData.js"></script>
+  <script>
+    const btnIniciar = document.getElementById('btnIniciar');
+    const modoSelect = document.getElementById('modoBingo');
+    const skinSelect = document.getElementById('skinCarton');
+    const skinInfo = document.getElementById('skinInfo');
+
+    const config = (window.GameData && window.GameData.getBingoConfig()) || { modo: 'linea', skin: 'fire' };
+    modoSelect.value = config.modo;
+
+    function renderSkins() {
+      const owned = (window.GameData && window.GameData.getOwnedSkins()) || ['fire'];
+      const skinsData = (window.GameData && window.GameData.SKINS) || [];
+      skinSelect.innerHTML = '';
+
+      owned.forEach(skinId => {
+        const skin = skinsData.find(s => s.id === skinId) || { id: skinId, name: skinId };
+        const option = document.createElement('option');
+        option.value = skin.id;
+        option.textContent = skin.name;
+        skinSelect.appendChild(option);
+      });
+
+      skinSelect.value = config.skin || owned[0];
+      updateSkinInfo();
+    }
+
+    function updateSkinInfo() {
+      if (!skinInfo) return;
+      const skinsData = (window.GameData && window.GameData.SKINS) || [];
+      const selected = skinsData.find(s => s.id === skinSelect.value);
+      skinInfo.textContent = selected ? selected.description : '';
+    }
+
+    skinSelect.addEventListener('change', updateSkinInfo);
+    renderSkins();
+
+    btnIniciar.addEventListener('click', () => {
+      const config = {
+        modo: modoSelect.value,
+        skin: skinSelect.value
+      };
+      localStorage.setItem('bingoConfig', JSON.stringify(config));
+      window.location.href = 'jugar.html';
+    });
+  </script>
+</body>
+</html>

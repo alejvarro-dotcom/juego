@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear o Unirse a Sala - Bingo Universe</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Montserrat', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    #video-fondo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .volver {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      z-index: 50;
+      color: #00ff4c;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .volver:hover {
+      background-color: #00ff4c;
+      color: black;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #fcd34d;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .form-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .formulario {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      width: 320px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .formulario:hover {
+      transform: scale(1.05);
+    }
+
+    input {
+      background-color: black;
+      color: yellow;
+      border: 1px solid #4f46e5;
+      border-radius: 6px;
+      padding: 8px;
+      width: 100%;
+    }
+
+    input::placeholder {
+      color: yellow;
+    }
+
+    button {
+      background-color: #4b496b;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 16px;
+      border: none;
+      transition: all 0.3s ease-in-out;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3cfd02;
+      color: black;
+    }
+
+    footer {
+      width: 100%;
+      background-color: #000000;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 16px;
+      font-weight: bold;
+      position: relative;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.8);
+    }
+
+    footer p {
+      margin: 0;
+      color: #f0f0f0;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop id="video-fondo">
+    <source src="img/fire.mp4" type="video/mp4" />
+  </video>
+
+  <a href="home.html" class="volver">← Volver al inicio</a>
+
+  <div class="container">
+    <header>
+      <h1>Crear o Unirse a Sala</h1>
+      <p>¡Crea tu propia sala de bingo o únete a una existente!</p>
+    </header>
+
+    <main>
+      <div class="form-container">
+        <!-- Formulario para crear sala -->
+        <form class="formulario" id="form-crear">
+          <h2 class="text-2xl font-bold text-white mb-4">Crear Sala</h2>
+          <div class="mb-4">
+            <label for="nombre-sala" class="block text-sm font-bold mb-2 text-white">Nombre de la Sala:</label>
+            <input type="text" id="nombre-sala" placeholder="Ejemplo: Bingo Amigos" required />
+          </div>
+          <div class="mb-4">
+            <label for="numero-jugadores" class="block text-sm font-bold mb-2 text-white">Número de Jugadores:</label>
+              <input type="number" id="numero-jugadores" min="1" max="20" value="6" required />
+          </div>
+          <button type="submit">Crear Sala</button>
+        </form>
+
+        <!-- Formulario para unirse a sala -->
+        <form class="formulario" id="form-unirse">
+          <h2 class="text-2xl font-bold text-white mb-4">Unirse a Sala</h2>
+          <div class="mb-4">
+            <label for="codigo-sala" class="block text-sm font-bold mb-2 text-white">Código de la Sala:</label>
+            <input type="text" id="codigo-sala" placeholder="Ejemplo: 12345" required />
+          </div>
+          <button type="submit">Unirse a Sala</button>
+        </form>
+        </div>
+
+        <div style="margin-top:18px; display:flex; justify-content:center; gap:12px;">
+          <a href="alojamiento.html" class="formulario" style="width:auto;padding:10px 16px;display:inline-block;text-decoration:none;text-align:center;">Ir a Sala (Alojamiento)</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>Bingo Universe © 2025 - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Conexión del JavaScript -->
+  <script src="js/funciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking - Bingo Universe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/ranking.css">
+  <script src="js/loader.js" defer></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <header class="py-6 border-b border-gray-700 text-center">
+    <h1 class="text-3xl font-bold">Ranking Global - Bingo Universe</h1>
+    <p class="text-sm text-gray-400 mt-2">Clasificación por puntos, victorias y nivel</p>
+  </header>
+
+  <main class="container mx-auto p-6 flex-1">
+    <div class="max-w-4xl mx-auto">
+      <div class="controls flex justify-between items-center mb-4">
+        <div class="text-sm text-gray-300">Usuarios registrados: <span id="totalUsers">0</span></div>
+        <div class="flex gap-2">
+          <button id="btnResetRanking" class="btn-dev px-3 py-2 rounded">Reset Ranking (dev)</button>
+          <a href="home.html" class="btn-dev px-3 py-2 rounded inline-block">Volver</a>
+        </div>
+      </div>
+
+      <div id="rankingList" class="space-y-3">
+        <!-- Entradas del ranking -->
+      </div>
+
+      <div id="emptyMsg" class="text-center text-gray-400 mt-8 hidden">No hay usuarios para mostrar.</div>
+    </div>
+  </main>
+
+  <footer class="py-4 text-center text-sm text-gray-500 border-t border-gray-700">
+    Bingo Universe © 2025
+  </footer>
+
+  <script src="js/ranking.js"></script>
+</body>
+</html>

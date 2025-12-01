@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de Espera - Bingo Universe</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tu CSS -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-black text-white font-sans flex flex-col min-h-screen relative">
+
+  <!-- Fondo -->
+  <video autoplay muted loop id="video-fondo" class="absolute inset-0 w-full h-full object-cover opacity-30 -z-10">
+    <source src="img/fire.mp4" type="video/mp4">
+  </video>
+
+  <!-- Enlace volver -->
+  <a href="room.html" class="absolute top-4 left-6 bg-green-500 text-black font-bold py-1 px-3 rounded hover:bg-green-400">
+    ← Volver
+  </a>
+
+  <!-- Título -->
+  <header class="text-center py-8 border-b border-green-400 bg-black/70">
+    <h1 class="text-4xl font-bold text-yellow-400">Sala de Espera</h1>
+    <p class="text-lg text-gray-300">Espera a que todos estén listos para comenzar el bingo 🎯</p>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="flex flex-1 flex-col md:flex-row justify-center items-start gap-10 p-8">
+
+    <!-- Panel del creador -->
+    <div id="panel-creador" class="hidden bg-black/70 p-6 rounded-xl shadow-lg w-full md:w-1/3 border border-green-400">
+      <h2 class="text-2xl font-bold text-green-400 mb-4">Configuración de la Sala</h2>
+
+      <label class="block mb-2 font-bold">Nombre de la Sala</label>
+      <input type="text" id="nombreSala" class="w-full text-black rounded p-2 mb-4" value="Mi Bingo Épico">
+
+      <label class="block mb-2 font-bold">Máximo de Jugadores</label>
+      <input type="number" id="maxJugadores" min="2" max="20" value="6" class="w-full text-black rounded p-2 mb-4">
+
+      <label class="block mb-2 font-bold">Modo de Juego</label>
+      <select id="modoJuego" class="w-full text-black rounded p-2 mb-6">
+        <option value="clasico">Clásico</option>
+        <option value="linea">Solo Línea</option>
+        <option value="cartón-lleno">Cartón Lleno</option>
+      </select>
+      
+
+      <button id="btnIniciar" class="w-full bg-green-500 text-black font-bold py-2 rounded hover:bg-green-400 transition">
+        Iniciar Partida
+      </button>
+      <div class="mt-4">
+        <a href="alojamiento.html" class="inline-block w-full text-center bg-yellow-400 text-black font-bold py-2 rounded hover:bg-yellow-300">Ver Sala (Alojamiento)</a>
+      </div>
+    </div>
+
+    <!-- Panel de jugadores -->
+    <div class="bg-black/70 p-6 rounded-xl shadow-lg w-full md:w-1/3 border border-blue-400">
+      <h2 class="text-2xl font-bold text-blue-400 mb-4">Jugadores en la Sala</h2>
+      <div id="listaJugadores" class="bg-black/50 p-3 rounded max-h-64 overflow-y-auto space-y-2">
+        <!-- Los jugadores se generan con JS -->
+      </div>
+
+      <button id="btnListo" class="hidden w-full mt-4 bg-blue-500 text-black font-bold py-2 rounded hover:bg-blue-400 transition">
+        ✔ Estoy Listo
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-center py-4 border-t border-green-400 text-gray-300 text-sm">
+    Bingo Universe © 2025 - Sala de Espera
+  </footer>
+
+  <script src="js/funciones.js"></script>
+  
+</body>
+</html>
+

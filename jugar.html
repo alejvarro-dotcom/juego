@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo - Jugar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="relative font-sans text-white flex justify-center items-start p-4">
+
+  <!-- Video de fondo de la página -->
+  <video autoplay muted loop class="fixed top-0 left-0 w-full h-full object-cover opacity-80 -z-10">
+    <source src="img/home.mp4" type="video/mp4">
+  </video>
+
+  <div class="w-full max-w-lg mt-8">
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h1 class="text-4xl font-bold mb-2">BINGO</h1>
+      <div id="currentNumber" class="text-4xl font-extrabold bg-pink-600 px-4 py-2 rounded inline-block min-w-[80px]">--</div>
+    </div>
+
+    <!-- Cartón con video skin -->
+    <div class="carton-box relative w-full rounded-xl overflow-hidden shadow-2xl">
+
+      <h2 class="text-xl mb-4 text-white relative z-10 px-2">Tu Cartón</h2>
+
+      <!-- Video de fondo de toda la tarjeta -->
+      <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover -z-10 opacity-80 rounded-xl">
+        <source src="img/fire.mp4" type="video/mp4">
+      </video>
+
+      <!-- Grid del cartón -->
+      <div id="carton" class="grid grid-cols-5 gap-1 p-1 relative z-10"></div>
+
+    </div>
+
+    <!-- Botones -->
+    <div class="flex justify-center flex-wrap gap-2 mt-4">
+      <button id="btnBingo" class="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-500 transition">BINGO!</button>
+      <button id="btnLimpiar" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Clean</button>
+      <button onclick="window.location.href='lobby.html'" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">Return</button>
+    </div>
+  </div>
+
+  <!-- Modal de victoria -->
+  <div id="resultModal" class="hidden fixed inset-0 bg-black/80 flex justify-center items-center z-50">
+    <div class="bg-white text-black p-8 rounded-xl text-center shadow-lg max-w-md">
+      <h2 class="text-3xl font-bold text-green-600 mb-4">¡GANASTE!</h2>
+      <p class="mb-2">¡Felicidades, ganaste!</p>
+      <p class="mb-4 text-sm text-gray-600">Has ganado 100 puntos y subido de nivel</p>
+      <div class="flex gap-3 justify-center">
+        <button onclick="window.location.href='home.html'" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">Volver al Inicio</button>
+        <button onclick="window.location.href='ranking.html'" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Ver Ranking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/gameData.js"></script>
+  <script src="js/ranking.js"></script>
+  <script src="js/jugar.js"></script>
+</body>
+</html>
